@@ -117,7 +117,7 @@ sarathi-voice/
 ### Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/vermayashi2006-maker/sarathi-voice/tree/main/Sarathi-Voice-ai-main>
 cd sarathi-voice
 ```
 

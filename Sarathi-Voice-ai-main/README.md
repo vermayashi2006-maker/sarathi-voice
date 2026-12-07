@@ -201,8 +201,6 @@ ABES Institute of Technology (2024–2028)
 
 **Profiles:**
 - GitHub: https://github.com/vermayashi2006-maker
-- LinkedIn: https://www.linkedin.com/in/yashi-verma-5b1731363
-- LeetCode: https://leetcode.com/u/YashiVerma2006/
 
 ---
 

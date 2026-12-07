@@ -186,12 +186,10 @@ Open `http://localhost:5173`.
 
 ### Yashi Verma
 
-**Role:** Team Member
+**Role:** Frontend Development
 
 **Education:** B.Tech – Computer Science and Engineering  
 ABES Institute of Technology (2024–2028)
-
-**CGPA:** 8.7/10
 
 **Technical Skills:**
 - Programming: Java, Python, C, JavaScript

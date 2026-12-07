@@ -1,0 +1,31 @@
+export default {
+  hero: { a: 'नमस्ते,', accent: 'बोलो', b: 'और हिसाब हो जाए', quick: 'Quick actions', history: 'Recent activity', seeAll: 'See all' },
+  app: { name: 'सारथी वॉइस', tagline: 'बोलो, और हिसाब हो जाए।' },
+  nav: { dashboard: 'होम', voice: 'बोलो', sales: 'बिक्री', expenses: 'खर्चा', udhaar: 'उधार', inventory: 'स्टॉक', reports: 'रिपोर्ट', customers: 'ग्राहक', settings: 'सेटिंग', more: 'और' },
+  common: {
+    save: 'सेव करें', cancel: 'रद्द करें', confirm: 'पक्का करें', delete: 'हटाएँ', edit: 'बदलें', add: 'जोड़ें', search: 'खोजें', retry: 'फिर कोशिश करें',
+    loading: 'लोड हो रहा है…', close: 'बंद करें', yes: 'हाँ', no: 'नहीं', next: 'आगे', back: 'पीछे', skip: 'बाद में', done: 'हो गया', logout: 'लॉग आउट',
+    demo: 'डेमो डेटा', all: 'सब', date: 'तारीख', amount: 'रकम', note: 'नोट', name: 'नाम', phone: 'फ़ोन', export: 'एक्सपोर्ट', share: 'शेयर', copy: 'कॉपी', copied: 'कॉपी हो गया',
+    undo: 'वापस करें', archive: 'आर्काइव', status: 'स्थिति', optional: 'ज़रूरी नहीं', noResults: 'कुछ नहीं मिला।',
+  },
+  dash: {
+    todaySales: 'आज की बिक्री', todayExpenses: 'आज का खर्चा', estProfit: 'अनुमानित मुनाफ़ा', outstanding: 'कुल उधार बाकी', repayments: 'आज वापस आए',
+    txCount: 'आज के लेन-देन', items: 'स्टॉक आइटम', lowStock: 'कम स्टॉक', chart: 'बिक्री बनाम खर्चा', recent: 'हाल के लेन-देन', topCustomers: 'सबसे ज़्यादा उधार',
+    overdue: 'देर से उधार', speak: 'आज का हिसाब सुनाओ', bolo: 'बोलो', emptyTitle: 'अभी कोई रिकॉर्ड नहीं',
+    emptyBody: 'माइक दबाएँ और बोलें: "आज 500 रुपये की बिक्री हुई"।', profitNote: 'दर्ज बिक्री और खर्चे से अनुमानित। सटीक लेखा-मुनाफ़ा नहीं।',
+  },
+  voice: {
+    title: 'वॉइस असिस्टेंट', tapToSpeak: 'दबाएँ और बोलें', listening: 'सुन रहा हूँ…', processing: 'समझ रहा हूँ…', executing: 'सेव हो रहा है…',
+    states: { idle: 'तैयार', listening: 'सुन रहा हूँ', processing: 'समझ रहा हूँ', awaiting_confirmation: 'आपकी पुष्टि का इंतज़ार', executing: 'काम हो रहा है', completed: 'हो गया', error: 'त्रुटि' },
+    greeting: 'हाँ जी, बताइए क्या करना है?', typeInstead: 'लिखकर बताएँ', typePlaceholder: 'जैसे: रमेश को 500 रुपये उधार दिया', send: 'भेजें',
+    transcript: 'मैंने यह सुना', editTranscript: 'बदलकर फिर भेजें', confirmQ: 'कृपया पक्का करें', confirmBtn: 'पक्का करें', cancelBtn: 'रद्द करें', editBtn: 'बदलें',
+    typeAmountAgain: 'बड़ी रकम: पुष्टि के लिए रकम दोबारा लिखें', duplicateWarn: 'यह काम अभी 1 मिनट पहले हो चुका है।', doItAnyway: 'फिर भी करें',
+    expiresIn: 'समाप्त होगा', expired: 'यह काम समाप्त हो गया। दोबारा बोलें।', repeat: 'पिछला जवाब दोबारा', mute: 'आवाज़ बंद', unmute: 'आवाज़ चालू', help: 'उदाहरण',
+    speed: 'बोलने की गति', language: 'भाषा', history: 'बातचीत', handsFree: 'हैंड्स-फ़्री मोड', handsFreeHint: '"बस" बोलने तक सुनता रहेगा।',
+    unsupported: 'इस ब्राउज़र में बोलकर इनपुट नहीं चलता। नीचे लिखकर बताएँ।', notice: 'स्पीच रिकग्निशन की सटीकता ब्राउज़र, डिवाइस, भाषा और शोर पर निर्भर है। पक्का करने से पहले कार्ड ज़रूर देखें।',
+    micDenied: 'माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें या लिखकर बताएँ।', noSpeech: 'कुछ सुनाई नहीं दिया। फिर कोशिश करें।',
+    offlineDraft: 'इंटरनेट नहीं है। ड्राफ़्ट में सेव हुआ — अभी कुछ दर्ज नहीं हुआ।', drafts: 'सेव ड्राफ़्ट (अभी दर्ज नहीं हुए)', sendDraft: 'अभी भेजें', discard: 'हटाएँ',
+    chooseCustomer: 'ग्राहक चुनें', createNew: 'नया बनाएँ', failedTwice: 'दिक्कत हो रही है? लिखकर बताएँ।',
+  },
+  settings: { title: 'सेटिंग' },
+};

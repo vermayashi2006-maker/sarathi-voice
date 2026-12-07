@@ -1,0 +1,311 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Business {
+  id                String              @id @default(uuid())
+  name              String
+  ownerName         String?
+  phone             String?
+  shopType          String?
+  address           String?
+  gstin             String?
+  currency          String              @default("INR")
+  language          String              @default("hinglish")
+  settings          Json                @default("{}")
+  onboardingDone    Boolean             @default(false)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  auditLogs         AuditLog[]
+  categories        Category[]
+  creditTxs         CreditTransaction[]
+  customers         Customer[]
+  expenses          Expense[]
+  pendingActions    PendingAction[]
+  products          Product[]
+  sales             Sale[]
+  stockMovements    StockMovement[]
+  users             User[]
+  voiceInteractions VoiceInteraction[]
+}
+
+model User {
+  id             String         @id @default(uuid())
+  businessId     String
+  email          String         @unique
+  name           String
+  passwordHash   String
+  failedLogins   Int            @default(0)
+  lockedUntil    DateTime?
+  resetTokenHash String?
+  resetExpires   DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  refreshTokens  RefreshToken[]
+  business       Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Customer {
+  id             String              @id @default(uuid())
+  businessId     String
+  name           String
+  normalizedName String
+  phone          String?
+  notes          String?
+  creditLimit    Decimal?            @db.Decimal(14, 2)
+  promisedDate   DateTime?
+  archived       Boolean             @default(false)
+  isDemo         Boolean             @default(false)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  creditTxs      CreditTransaction[]
+  business       Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  sales          Sale[]
+
+  @@unique([businessId, normalizedName])
+  @@index([businessId, archived])
+}
+
+model Product {
+  id                String          @id @default(uuid())
+  businessId        String
+  name              String
+  normalizedName    String
+  aliases           String[]        @default([])
+  quantity          Decimal         @default(0) @db.Decimal(14, 3)
+  unit              String          @default("piece")
+  purchasePrice     Decimal?        @db.Decimal(14, 2)
+  sellingPrice      Decimal?        @db.Decimal(14, 2)
+  lowStockThreshold Decimal         @default(0) @db.Decimal(14, 3)
+  category          String?
+  barcode           String?
+  archived          Boolean         @default(false)
+  isDemo            Boolean         @default(false)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  business          Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  sales             Sale[]
+  movements         StockMovement[]
+
+  @@unique([businessId, normalizedName])
+  @@index([businessId, archived])
+}
+
+model Sale {
+  id           String      @id @default(uuid())
+  businessId   String
+  amount       Decimal     @db.Decimal(14, 2)
+  productId    String?
+  productName  String?
+  quantity     Decimal?    @db.Decimal(14, 3)
+  unit         String?
+  paymentMode  PaymentMode @default(CASH)
+  customerId   String?
+  note         String?
+  date         DateTime
+  source       Source      @default(MANUAL)
+  isDemo       Boolean     @default(false)
+  reversalOfId String?     @unique
+  reversedAt   DateTime?
+  createdAt    DateTime    @default(now())
+  business     Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer     Customer?   @relation(fields: [customerId], references: [id])
+  product      Product?    @relation(fields: [productId], references: [id])
+  reversalOf   Sale?       @relation("SaleReversal", fields: [reversalOfId], references: [id])
+  reversal     Sale?       @relation("SaleReversal")
+
+  @@index([businessId, date])
+  @@index([businessId, productId])
+}
+
+model Expense {
+  id           String      @id @default(uuid())
+  businessId   String
+  amount       Decimal     @db.Decimal(14, 2)
+  category     String
+  description  String?
+  paymentMode  PaymentMode @default(CASH)
+  date         DateTime
+  source       Source      @default(MANUAL)
+  isDemo       Boolean     @default(false)
+  reversalOfId String?     @unique
+  reversedAt   DateTime?
+  createdAt    DateTime    @default(now())
+  business     Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  reversalOf   Expense?    @relation("ExpenseReversal", fields: [reversalOfId], references: [id])
+  reversal     Expense?    @relation("ExpenseReversal")
+
+  @@index([businessId, date])
+}
+
+model CreditTransaction {
+  id           String             @id @default(uuid())
+  businessId   String
+  customerId   String
+  kind         CreditKind
+  amount       Decimal            @db.Decimal(14, 2)
+  delta        Decimal            @db.Decimal(14, 2)
+  note         String?
+  date         DateTime
+  source       Source             @default(MANUAL)
+  saleId       String?
+  isDemo       Boolean            @default(false)
+  reversalOfId String?            @unique
+  reversedAt   DateTime?
+  createdAt    DateTime           @default(now())
+  business     Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer     Customer           @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  reversalOf   CreditTransaction? @relation("CreditReversal", fields: [reversalOfId], references: [id])
+  reversal     CreditTransaction? @relation("CreditReversal")
+
+  @@index([businessId, customerId])
+  @@index([businessId, date])
+}
+
+model StockMovement {
+  id           String         @id @default(uuid())
+  businessId   String
+  productId    String
+  type         MovementType
+  quantity     Decimal        @db.Decimal(14, 3)
+  balanceAfter Decimal        @db.Decimal(14, 3)
+  reason       String
+  note         String?
+  date         DateTime
+  source       Source         @default(MANUAL)
+  saleId       String?
+  isDemo       Boolean        @default(false)
+  reversalOfId String?        @unique
+  reversedAt   DateTime?
+  createdAt    DateTime       @default(now())
+  business     Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product      Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  reversalOf   StockMovement? @relation("StockReversal", fields: [reversalOfId], references: [id])
+  reversal     StockMovement? @relation("StockReversal")
+
+  @@index([businessId, productId])
+}
+
+model VoiceInteraction {
+  id         String   @id @default(uuid())
+  businessId String
+  userId     String
+  sessionId  String
+  transcript String
+  normalized String
+  language   String   @default("hinglish")
+  intent     String?
+  extracted  Json?
+  draft      Json?
+  response   String?
+  status     String   @default("DONE")
+  latencyMs  Int?
+  tokens     Int?
+  createdAt  DateTime @default(now())
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId, sessionId, createdAt])
+}
+
+model PendingAction {
+  id                   String        @id @default(uuid())
+  businessId           String
+  userId               String
+  sessionId            String?
+  interactionId        String?
+  type                 String
+  payload              Json
+  summary              String
+  status               PendingStatus @default(PENDING)
+  expiresAt            DateTime
+  idempotencyKey       String
+  requiresExtraConfirm Boolean       @default(false)
+  duplicateWarning     Boolean       @default(false)
+  executedAt           DateTime?
+  result               Json?
+  failureReason        String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  business             Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, idempotencyKey])
+  @@index([businessId, sessionId, status])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  businessId String
+  userId     String?
+  entity     String
+  entityId   String
+  action     String
+  before     Json?
+  after      Json?
+  source     Source   @default(MANUAL)
+  createdAt  DateTime @default(now())
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId, createdAt])
+}
+
+model Category {
+  id         String   @id @default(uuid())
+  businessId String
+  name       String
+  createdAt  DateTime @default(now())
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, name])
+}
+
+enum PaymentMode {
+  CASH
+  UPI
+  UDHAAR
+}
+
+enum Source {
+  VOICE
+  MANUAL
+  SYSTEM
+}
+
+enum CreditKind {
+  CREDIT
+  REPAYMENT
+  REVERSAL
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+enum PendingStatus {
+  PENDING
+  CONFIRMED
+  EXECUTED
+  CANCELLED
+  EXPIRED
+  FAILED
+}

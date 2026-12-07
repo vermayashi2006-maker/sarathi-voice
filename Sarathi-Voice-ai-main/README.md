@@ -134,6 +134,7 @@ Create a `.env` file using `.env.example` and configure the database URL, JWT se
 npx prisma generate
 npx prisma migrate dev --name init
 npm run db:seed
+cd server
 npm run dev
 ```
 

@@ -188,19 +188,16 @@ Open `http://localhost:5173`.
 
 **Role:** Frontend Development
 
-**Education:** B.Tech – Computer Science and Engineering  
+Education:** B.Tech – Computer Science and Engineering  
 ABES Institute of Technology (2024–2028)
 
 **Technical Skills:**
-- Programming: Java, Python, C, JavaScript
+- Programming: Java, C, JavaScript
 - Frontend: React.js, HTML, CSS
 - Backend: Node.js, Express.js, FastAPI
 - Databases: MySQL, PostgreSQL, SQLite
 - Tools: Git, GitHub, VS Code
 - Concepts: REST APIs, API Integration, Object-Oriented Programming
-
-**Profiles:**
-- GitHub: https://github.com/vermayashi2006-maker
 
 ---
 

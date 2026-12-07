@@ -189,7 +189,7 @@ Open `http://localhost:5173`.
 
 **Role:** Frontend Development
 
-Education:** B.Tech – Computer Science and Engineering  
+Education: B.Tech – Computer Science and Engineering  
 ABES Institute of Technology (2024–2028)
 
 **Technical Skills:**
